@@ -1,0 +1,14 @@
+services:
+  web:
+    image: nginx:latest
+    ports:
+      - "80:80"
+  db:
+    image: postgres:13
+    environment:
+      POSTGRES_PASSWORD: ejemplo123
+    volumes: 
+      - db_data:/var/lib/postgresql/data
+  
+volumes:
+  db_data:
